@@ -1,0 +1,57 @@
+Package: tilesr
+Title: The Missing Maps: Points, Tiles, Choropleths and Isopleths
+Version: 0.1.0
+Authors@R: c(
+    person("Kim", "Bridges", email = "kim.bridges@gmail.com", role = c("aut", "cre")),
+    person("Claude", role = "aut", comment = "Anthropic; collaborative development"))
+Description: Tools for the four kinds of map that most maps reduce to: point,
+    tile, choropleth and isopleth. Fetch elevation for any area and shade it;
+    spread values at points into a surface; summarize points within fixed
+    areas, with or without a denominator; repair a borrowed boundary set; and
+    draw one set of points all four ways. Tiles are built with the companion
+    package 'tessellr'. Companion to the document 'The Missing Maps: Boundaries
+    in space', the third of three documents on boundaries.
+License: MIT + file LICENSE
+URL: https://github.com/kimbridges/tilesr
+BugReports: https://github.com/kimbridges/tilesr/issues
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1)
+Imports:
+    ggplot2,
+    grDevices,
+    graphics,
+    grid,
+    gstat,
+    igraph,
+    patchwork,
+    scales,
+    sf,
+    stats,
+    terra,
+    tessellr,
+    tidyterra,
+    tools,
+    utils
+Suggests:
+    av,
+    elevatr,
+    gdistance,
+    marmap,
+    raster,
+    rayshader,
+    rgl,
+    geodata,
+    geosphere,
+    gifski,
+    ggrepel,
+    rgbif,
+    rnaturalearth,
+    tigris,
+    testthat (>= 3.0.0)
+Remotes:
+    kimbridges/tessellr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
