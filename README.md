@@ -1,6 +1,6 @@
 # tilesr
 
-Points, tiles, choropleths and isopleths. tilesr is the companion R package to the document *The Missing Maps: Boundaries in space* (K. W. Bridges and Claude, 2026), the third of three documents on boundaries, after *Measurements Require Categories: Boundaries in value* and *Spells, Stretches and Snaps: Boundaries in time*. The documents are published at <https://kimbridges-documents.netlify.app/>.
+Points, tiles, choropleths and isopleths. tilesr is the companion R package to the document *The Missing Maps: Boundaries in space* (K. W. Bridges and Claude, 2026), the third of three documents on boundaries, after *Measurements Require Categories: Boundaries in value* and *Spells, Stretches and Snaps: Boundaries in time*. You can read it online at <https://kimbridges-documents.netlify.app/missing_maps/>.
 
 Most maps begin with points, and what happens to the points decides the kind of map: kept as points, extended into tiles, poured into areas drawn beforehand (a choropleth), or spread into a surface (an isopleth). tilesr holds the functions behind every figure in the document, so each chapter's code is only a few lines long, and they're built to be used on your own data. Tiles come from the companion package [tessellr](https://github.com/kimbridges/tessellr), which installs with tilesr.
 

@@ -12,7 +12,8 @@ Description: Tools for the four kinds of map that most maps reduce to: point,
     package 'tessellr'. Companion to the document 'The Missing Maps: Boundaries
     in space', the third of three documents on boundaries.
 License: MIT + file LICENSE
-URL: https://github.com/kimbridges/tilesr
+URL: https://github.com/kimbridges/tilesr,
+    https://kimbridges-documents.netlify.app/missing_maps/
 BugReports: https://github.com/kimbridges/tilesr/issues
 Encoding: UTF-8
 LazyData: true
