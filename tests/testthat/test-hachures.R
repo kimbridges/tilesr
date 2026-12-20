@@ -1,0 +1,12 @@
+test_that("hachure_view draws a cone as terraces and strokes", {
+  skip_if_not_installed("terra")
+  r <- terra::rast(nrows = 120, ncols = 120, xmin = 0, xmax = 36000, ymin = 0, ymax = 36000, crs = "EPSG:32605")
+  xy <- terra::crds(r, na.rm = FALSE)
+  terra::values(r) <- pmax(0, 2000 - sqrt((xy[, 1] - 18000)^2 + (xy[, 2] - 18000)^2) / 8)
+  g <- suppressWarnings(hachure_view(r, interval = 500, cell = 300, smooth = 3, spacing = 1000))
+  expect_s3_class(g, "ggplot")
+  n <- attr(g, "counts")
+  expect_equal(unname(n["levels"]), 4)
+  expect_gt(unname(n["strokes"]), 50)
+  expect_error(hachure_view(r * 0 + 10, interval = 500), "lower than one interval")
+})

@@ -18,6 +18,6 @@ and areas can be measured in meters. Tiles, surfaces and densities all need
 a projected coordinate system.
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-utm_crs(v)
+p <- sf::st_as_sf(hawaii_places, coords = c("lon", "lat"), crs = 4326)
+utm_crs(p)
 }

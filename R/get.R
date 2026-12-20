@@ -18,9 +18,9 @@
 #' @return A `terra::SpatRaster` of elevation in meters.
 #' @examples
 #' \dontrun{
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' v <- sf::st_transform(v, utm_crs(v))
-#' dem <- get_dem(study_hull(v, 5000), zoom = 12)
+#' kilauea <- sf::st_as_sfc(sf::st_bbox(c(xmin = -155.35, ymin = 19.35,
+#'                                        xmax = -155.2, ymax = 19.45), crs = 4326))
+#' dem <- get_dem(sf::st_transform(kilauea, utm_crs(kilauea)), zoom = 12)
 #' }
 #' @export
 get_dem <- function(area, zoom = 12, crs = NULL, cache_dir = tools::R_user_dir("tilesr", "cache"),
@@ -57,7 +57,7 @@ get_dem <- function(area, zoom = 12, crs = NULL, cache_dir = tools::R_user_dir("
 #' them against a local map, and repair them with [split_area_part()] if
 #' needed.
 #'
-#' @param country Three-letter ISO country code, e.g. `"THA"`.
+#' @param country Three-letter ISO country code, e.g. `"USA"`.
 #' @param level Administrative level: 1 for the largest units, higher for smaller.
 #' @param within Optional name of a larger unit; only areas inside it are kept
 #'   (matched against every `NAME_*` column above `level`).
@@ -65,7 +65,7 @@ get_dem <- function(area, zoom = 12, crs = NULL, cache_dir = tools::R_user_dir("
 #' @return An `sf` object of polygons with a column `area_name` (the level's own name).
 #' @examples
 #' \dontrun{
-#' tambons <- get_admin_areas("THA", level = 3, within = "Waritchaphum")
+#' counties <- get_admin_areas("USA", level = 2, within = "Hawaii")
 #' }
 #' @export
 get_admin_areas <- function(country, level, within = NULL, path = tools::R_user_dir("tilesr", "cache")) {

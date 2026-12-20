@@ -82,7 +82,7 @@ match_places <- function(records, name, region, gazetteers) {
 #' attr(check_points_in_areas(p, "claimed", d, "district"), "summary")
 #' @export
 check_points_in_areas <- function(points, claimed, areas, area_key, tolerance = 2000) {
-  crs <- if (sf::st_is_longlat(points)) utm_crs(points) else sf::st_crs(points)
+  crs <- if (isTRUE(sf::st_is_longlat(points))) utm_crs(points) else sf::st_crs(points)
   p <- sf::st_transform(points, crs)
   a <- sf::st_transform(areas, crs)
   idx <- match(sf::st_drop_geometry(p)[[claimed]], a[[area_key]])

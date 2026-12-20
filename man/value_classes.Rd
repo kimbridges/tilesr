@@ -22,5 +22,5 @@ Cuts a numeric vector into classes and makes labels such as "< 100",
 legend.
 }
 \examples{
-value_classes(phutai_villages$plants, c(100, 150, 200, 300))
+value_classes(villages$plants, c(100, 150, 200, 300))
 }

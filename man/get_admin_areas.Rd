@@ -12,7 +12,7 @@ get_admin_areas(
 )
 }
 \arguments{
-\item{country}{Three-letter ISO country code, e.g. \code{"THA"}.}
+\item{country}{Three-letter ISO country code, e.g. \code{"USA"}.}
 
 \item{level}{Administrative level: 1 for the largest units, higher for smaller.}
 
@@ -38,6 +38,6 @@ needed.
 }
 \examples{
 \dontrun{
-tambons <- get_admin_areas("THA", level = 3, within = "Waritchaphum")
+counties <- get_admin_areas("USA", level = 2, within = "Hawaii")
 }
 }

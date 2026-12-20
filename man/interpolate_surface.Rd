@@ -50,8 +50,7 @@ pass through the points; it shows the broad trend, with no bull's-eyes.
 }
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v <- sf::st_transform(v, utm_crs(v))
+v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 s <- interpolate_surface(v, "plants", cell = 250, buffer = 2500)
 terra::plot(s)
 }

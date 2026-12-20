@@ -29,10 +29,10 @@ the point(s) \code{at}, and makes it an area of its own called \code{new_name}.
 }
 \examples{
 \dontrun{
-tambons <- get_admin_areas("THA", level = 3, within = "Waritchaphum")
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-## GADM draws Pla Lo in two pieces; a district map shows the western one as Kho Khieo
-tambons <- split_area_part(tambons, "area_name", "Pla Lo",
-                           at = v[v$name == "Khok Kho Khieo", ], new_name = "Kho Khieo")
+counties <- get_admin_areas("USA", level = 2, within = "Hawaii")
+## make the part of Honolulu County that holds Necker Island an area of its own
+necker <- sf::st_sfc(sf::st_point(c(-164.70, 23.58)), crs = 4326)
+counties <- split_area_part(counties, "area_name", "Honolulu",
+                            at = necker, new_name = "Northwestern Islands")
 }
 }

@@ -33,8 +33,7 @@
 #' @return `areas` with added columns `n` (points inside), `stat` (the count
 #'   or summary), and, with a denominator, `denom` and `rate` (`stat / denom * per`).
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' v <- sf::st_transform(v, utm_crs(v))
+#' v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 #' grid <- sf::st_sf(geometry = sf::st_make_grid(study_hull(v, 2500), cellsize = 4000))
 #' summarise_in_areas(v, grid, "plants")
 #' summarise_in_areas(v, grid, denominator = "area_km2")
@@ -90,11 +89,11 @@ summarise_in_areas <- function(points, areas, value = NULL, fun = mean, denomina
 #'   copied from the original area; check them).
 #' @examples
 #' \dontrun{
-#' tambons <- get_admin_areas("THA", level = 3, within = "Waritchaphum")
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' ## GADM draws Pla Lo in two pieces; a district map shows the western one as Kho Khieo
-#' tambons <- split_area_part(tambons, "area_name", "Pla Lo",
-#'                            at = v[v$name == "Khok Kho Khieo", ], new_name = "Kho Khieo")
+#' counties <- get_admin_areas("USA", level = 2, within = "Hawaii")
+#' ## make the part of Honolulu County that holds Necker Island an area of its own
+#' necker <- sf::st_sfc(sf::st_point(c(-164.70, 23.58)), crs = 4326)
+#' counties <- split_area_part(counties, "area_name", "Honolulu",
+#'                             at = necker, new_name = "Northwestern Islands")
 #' }
 #' @export
 split_area_part <- function(areas, name_col, name, at, new_name) {
@@ -128,7 +127,7 @@ split_area_part <- function(areas, name_col, name, at, new_name) {
 #' @return A factor with one level per class (all levels kept, even if empty);
 #'   the limits are kept in `attr(, "breaks")`.
 #' @examples
-#' value_classes(phutai_villages$plants, c(100, 150, 200, 300))
+#' value_classes(villages$plants, c(100, 150, 200, 300))
 #' @export
 value_classes <- function(x, breaks = NULL) {
   if (is.null(breaks)) {

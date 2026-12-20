@@ -30,7 +30,7 @@ The functions come in groups, roughly in the order of the chapters:
 \item{Choropleths (ch. 5)}{\code{\link[=summarise_in_areas]{summarise_in_areas()}}, \code{\link[=split_area_part]{split_area_part()}}, \code{\link[=value_classes]{value_classes()}}, \code{\link[=quantile_classes]{quantile_classes()}},
 \code{\link[=fig_choropleth]{fig_choropleth()}}, \code{\link[=fig_count_three_ways]{fig_count_three_ways()}}, \code{\link[=sum_into_areas]{sum_into_areas()}}, \code{\link[=fig_boundary_sets]{fig_boundary_sets()}}, \code{\link[=fig_share_bars]{fig_share_bars()}}}
 \item{Isopleths (ch. 6)}{\code{\link[=interpolate_surface]{interpolate_surface()}}, \code{\link[=fig_isopleth]{fig_isopleth()}}, \code{\link[=travel_time]{travel_time()}}, \code{\link[=fig_isochrones]{fig_isochrones()}}}
-\item{Relief (ch. 7)}{\code{\link[=prepare_dem]{prepare_dem()}}, \code{\link[=hillshade]{hillshade()}}, \code{\link[=fig_relief]{fig_relief()}}, \code{\link[=perspective_view]{perspective_view()}}}
+\item{Relief (ch. 7)}{\code{\link[=prepare_dem]{prepare_dem()}}, \code{\link[=hillshade]{hillshade()}}, \code{\link[=fig_relief]{fig_relief()}}, \code{\link[=perspective_view]{perspective_view()}}, \code{\link[=hachure_view]{hachure_view()}}}
 \item{World maps (ch. 8)}{\code{\link[=geodesic_circles]{geodesic_circles()}}, \code{\link[=trim_latitudes]{trim_latitudes()}}, \code{\link[=fig_world]{fig_world()}}, \code{\link[=morph_projections]{morph_projections()}},
 \code{\link[=great_circle]{great_circle()}}, \code{\link[=fig_world_route]{fig_world_route()}}}
 \item{Fuller-style maps (ch. 8)}{\code{\link[=icosahedron]{icosahedron()}}, \code{\link[=ico_fit_circle]{ico_fit_circle()}}, \code{\link[=ico_face_of]{ico_face_of()}}, \code{\link[=ico_edge_land]{ico_edge_land()}}, \code{\link[=ico_face_land]{ico_face_land()}},
@@ -38,15 +38,15 @@ The functions come in groups, roughly in the order of the chapters:
 \item{The overlay (ch. 10)}{\code{\link[=assign_nearest]{assign_nearest()}}, \code{\link[=class_agreement]{class_agreement()}}, \code{\link[=fig_overlay]{fig_overlay()}}, \code{\link[=fig_sample_curve]{fig_sample_curve()}}}
 \item{Gradients (ch. 11)}{\code{\link[=zone_spill]{zone_spill()}}, \code{\link[=fig_gradient_profiles]{fig_gradient_profiles()}}, \code{\link[=fig_zone_spill]{fig_zone_spill()}}, \code{\link[=fig_gradient_coverage]{fig_gradient_coverage()}},
 \code{\link[=profile_agreement]{profile_agreement()}}, \code{\link[=fig_profile_crosscheck]{fig_profile_crosscheck()}}}
-\item{Data}{\link{phutai_villages}, \link{twored_stops}, \link{seagrass_vocabulary}, \link{hawaii_lichens}, \link{hawaii_places}}
+\item{Keeping a place anonymous (Preface, ch. 6)}{\code{\link[=local_crs]{local_crs()}}, \code{\link[=invented_areas]{invented_areas()}}, \code{\link[=invented_terrain]{invented_terrain()}}}
+\item{Data}{\link{villages}, \link{twored_stops}, \link{seagrass_vocabulary}, \link{hawaii_lichens}, \link{hawaii_places}}
 }
 Tiles themselves are built with \code{\link[tessellr:tile_points]{tessellr::tile_points()}}.
 
 A typical start:
 \preformatted{
-v   <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v   <- sf::st_transform(v, utm_crs(v))
-dem <- get_dem(study_hull(v, 5000), zoom = 12)
+v   <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
+dem <- invented_terrain(v)
 fig_points_four_ways(v, "plants", dem = dem)
 }
 }
@@ -54,6 +54,7 @@ fig_points_four_ways(v, "plants", dem = dem)
 Useful links:
 \itemize{
   \item \url{https://github.com/kimbridges/tilesr}
+  \item \url{https://kimbridges-documents.netlify.app/missing_maps/}
   \item Report bugs at \url{https://github.com/kimbridges/tilesr/issues}
 }
 

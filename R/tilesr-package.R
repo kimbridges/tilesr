@@ -23,7 +23,7 @@
 #'   \item{Choropleths (ch. 5)}{[summarise_in_areas()], [split_area_part()], [value_classes()], [quantile_classes()],
 #'     [fig_choropleth()], [fig_count_three_ways()], [sum_into_areas()], [fig_boundary_sets()], [fig_share_bars()]}
 #'   \item{Isopleths (ch. 6)}{[interpolate_surface()], [fig_isopleth()], [travel_time()], [fig_isochrones()]}
-#'   \item{Relief (ch. 7)}{[prepare_dem()], [hillshade()], [fig_relief()], [perspective_view()]}
+#'   \item{Relief (ch. 7)}{[prepare_dem()], [hillshade()], [fig_relief()], [perspective_view()], [hachure_view()]}
 #'   \item{World maps (ch. 8)}{[geodesic_circles()], [trim_latitudes()], [fig_world()], [morph_projections()],
 #'     [great_circle()], [fig_world_route()]}
 #'   \item{Fuller-style maps (ch. 8)}{[icosahedron()], [ico_fit_circle()], [ico_face_of()], [ico_edge_land()], [ico_face_land()],
@@ -31,15 +31,15 @@
 #'   \item{The overlay (ch. 10)}{[assign_nearest()], [class_agreement()], [fig_overlay()], [fig_sample_curve()]}
 #'   \item{Gradients (ch. 11)}{[zone_spill()], [fig_gradient_profiles()], [fig_zone_spill()], [fig_gradient_coverage()],
 #'     [profile_agreement()], [fig_profile_crosscheck()]}
-#'   \item{Data}{[phutai_villages], [twored_stops], [seagrass_vocabulary], [hawaii_lichens], [hawaii_places]}
+#'   \item{Keeping a place anonymous (Preface, ch. 6)}{[local_crs()], [invented_areas()], [invented_terrain()]}
+#'   \item{Data}{[villages], [twored_stops], [seagrass_vocabulary], [hawaii_lichens], [hawaii_places]}
 #' }
 #' Tiles themselves are built with [tessellr::tile_points()].
 #'
 #' A typical start:
 #' \preformatted{
-#' v   <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' v   <- sf::st_transform(v, utm_crs(v))
-#' dem <- get_dem(study_hull(v, 5000), zoom = 12)
+#' v   <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
+#' dem <- invented_terrain(v)
 #' fig_points_four_ways(v, "plants", dem = dem)
 #' }
 #'

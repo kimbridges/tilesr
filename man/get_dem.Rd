@@ -38,8 +38,8 @@ near the equator. Higher zooms download much more.
 }
 \examples{
 \dontrun{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v <- sf::st_transform(v, utm_crs(v))
-dem <- get_dem(study_hull(v, 5000), zoom = 12)
+kilauea <- sf::st_as_sfc(sf::st_bbox(c(xmin = -155.35, ymin = 19.35,
+                                       xmax = -155.2, ymax = 19.45), crs = 4326))
+dem <- get_dem(sf::st_transform(kilauea, utm_crs(kilauea)), zoom = 12)
 }
 }

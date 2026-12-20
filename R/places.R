@@ -9,8 +9,8 @@
 #' @param x An `sf` or `sfc` object, or a `bbox`, in any coordinate system.
 #' @return An `sf::crs` object.
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' utm_crs(v)
+#' p <- sf::st_as_sf(hawaii_places, coords = c("lon", "lat"), crs = 4326)
+#' utm_crs(p)
 #' @export
 utm_crs <- function(x) {
   if (inherits(x, "bbox")) x <- sf::st_as_sfc(x)
@@ -24,7 +24,7 @@ utm_crs <- function(x) {
 ## stop unless x is projected (meters)
 check_projected <- function(x, what = "points") {
   if (is.na(sf::st_crs(x))) stop("`", what, "` has no coordinate reference.", call. = FALSE)
-  if (sf::st_is_longlat(x)) {
+  if (isTRUE(sf::st_is_longlat(x))) {
     stop("`", what, "` uses longitude and latitude. Transform it first, for example ",
          "with sf::st_transform(x, utm_crs(x)).", call. = FALSE)
   }
@@ -41,8 +41,7 @@ check_projected <- function(x, what = "points") {
 #' @param buffer Distance in meters added around the hull.
 #' @return An `sfc` polygon.
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' v <- sf::st_transform(v, utm_crs(v))
+#' v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 #' study_hull(v, 2500)
 #' @export
 study_hull <- function(points, buffer = 0) {

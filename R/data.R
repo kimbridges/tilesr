@@ -1,30 +1,35 @@
 ## ---- Datasets ---------------------------------------------------------------------
 
-#' Plant knowledge in 22 Phu Tai villages, Thailand
+#' Plant knowledge in 22 villages of a rural community
 #'
 #' How many plants people could name, averaged over the interviews in each of
-#' 22 villages in Waritchaphum District, Sakon Nakhon Province, northeastern
-#' Thailand. Children, adults and older people were interviewed (53
-#' interviews); data collection was supervised by Will McClatchey and the
-#' interviews were done by university students. The document's Preface draws
-#' these villages four ways.
+#' 22 villages of a rural community. Children, adults and older people were
+#' interviewed (53 interviews); data collection was supervised by Will
+#' McClatchey and the interviews were done by university students. The
+#' document's Preface draws these villages four ways.
 #'
-#' Village positions are approximate: relative coordinates from the study
-#' were fitted to six villages located in OpenStreetMap (residuals about
-#' 0.5 km; leave-one-out errors 0.4 to 1.9 km).
+#' The community is kept anonymous. Villages are named by letter, and their
+#' positions are given on a local grid in meters with an arbitrary origin
+#' (use [local_crs()] where a projected coordinate reference is needed);
+#' the distances between villages are the study's (fitted to about 0.5 km).
+#' `district` gives the administrative district each village lies in; the
+#' districts' real borders aren't included. [invented_areas()] draws
+#' stand-in borders and [invented_terrain()] a stand-in relief.
 #'
-#' @format A data frame with 22 rows and 8 columns:
+#' @format A data frame with 22 rows and 9 columns:
 #' \describe{
-#'   \item{name}{Village name.}
-#'   \item{lon, lat}{Approximate position, decimal degrees (WGS 84).}
+#'   \item{village}{Village letter, A to V, from north to south.}
+#'   \item{x, y}{Position on a local grid (meters east and north of an arbitrary origin).}
+#'   \item{district}{Administrative district, 1 to 4.}
 #'   \item{plants}{Mean number of plants named per interview in the village.}
 #'   \item{n_interviews}{Number of interviews.}
 #'   \item{children, adults, older}{Mean for each age group (`NA` where the group was not interviewed).}
 #' }
-#' @source Phu Tai plant-knowledge study; data collection supervised by Will McClatchey.
+#' @source Plant-knowledge interviews; data collection supervised by Will McClatchey.
 #' @examples
-#' summary(phutai_villages$plants)
-"phutai_villages"
+#' summary(villages$plants)
+#' tapply(villages$plants, villages$district, mean)
+"villages"
 
 #' TwoRed's fuel stops across North America
 #'

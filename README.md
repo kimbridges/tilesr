@@ -34,9 +34,9 @@ pts <- readr::read_csv(col_names = TRUE, show_col_types = FALSE, file =
 fig_tile_basics(pts, name = "point", frame = c(0, 10, 0, 10), pair = c("p3", "p5"))
 
 ## the same idea on real data: 22 villages drawn as the four kinds of map
-v   <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v   <- sf::st_transform(v, utm_crs(v))
-dem <- get_dem(sf::st_buffer(study_hull(v, 2500), 2500), zoom = 12)
+## (the community is kept anonymous: a local grid, invented relief)
+v   <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
+dem <- invented_terrain(v)
 fig_points_four_ways(v, "plants", dem = dem, breaks = c(100, 150, 200, 300),
                      value_title = "Plants named", noun = c("village", "villages"))
 ```
@@ -52,7 +52,8 @@ fig_points_four_ways(v, "plants", dem = dem, breaks = c(100, 150, 200, 300),
 | Tiles as containers | `network_tiles()`, `expected_from_covariates()`, `tile_points_by_part()`, `fig_tile_ratio()` |
 | Choropleths | `summarise_in_areas()`, `sum_into_areas()`, `value_classes()`, `fig_choropleth()` |
 | Isopleths | `interpolate_surface()`, `travel_time()`, `fig_isopleth()`, `fig_isochrones()` |
-| Relief | `hillshade()`, `fig_relief()`, `perspective_view()` |
+| Relief | `hillshade()`, `fig_relief()`, `perspective_view()`, `hachure_view()` |
+| Keeping a place anonymous | `local_crs()`, `invented_areas()`, `invented_terrain()` |
 | World maps | `geodesic_circles()`, `fig_world()`, `morph_projections()`, `great_circle()` |
 | Fuller-style maps | `icosahedron()`, `ico_unfold()`, `ico_fit_circle()`, `fig_ico_map()` |
 | The overlay | `assign_nearest()`, `class_agreement()`, `fig_overlay()` |
@@ -64,7 +65,7 @@ fig_points_four_ways(v, "plants", dem = dem, breaks = c(100, 150, 200, 300),
 
 Most functions read public data when they run: elevation tiles (via elevatr), GBIF occurrence records, NOAA tide gauges and bathymetry, US Census boundaries and roads, and Natural Earth. Five datasets ship with the package:
 
-- `phutai_villages`, `twored_stops` and `seagrass_vocabulary`, from the authors' own work.
+- `villages`, `twored_stops` and `seagrass_vocabulary`, from the authors' own work. `villages` keeps its community anonymous: letters for names and a local grid for positions.
 - `hawaii_places`, 563 populated places from the USGS Geographic Names Information System (public domain).
 - `hawaii_lichens`, 12,189 lichen records for Hawaiʻi from GBIF. Each record keeps the license of its dataset: of the 106 datasets, those holding 4,407 records are CC0, 2,032 are CC BY 4.0 and 5,750 are CC BY-NC 4.0. Cite GBIF and the datasets when you reuse the records, and don't use the CC BY-NC records commercially.
 

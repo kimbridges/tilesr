@@ -57,6 +57,6 @@ times) but by spreading values measured at points into a surface
 the points on top, over optional hill shading.
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 fig_isopleth(v, "plants", value_title = "Plants named")
 }

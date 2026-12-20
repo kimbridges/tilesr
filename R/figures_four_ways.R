@@ -36,7 +36,7 @@
 #'   panels were made.
 #' @return A patchwork object; print it, or save it with [ggplot2::ggsave()].
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+#' v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 #' fig_points_four_ways(v, "plants", breaks = c(100, 150, 200, 300),
 #'                      value_title = "Plants named", noun = c("village", "villages"))
 #' @export
@@ -45,7 +45,7 @@ fig_points_four_ways <- function(points, value, areas = NULL, area_label = NULL,
                                  noun = c("point", "points"), point_label = NULL,
                                  buffer = 2500, cell = 200, power = 2, hex_cells = 12,
                                  exaggeration = 3, title = NULL, caption = NULL) {
-  if (sf::st_is_longlat(points)) points <- sf::st_transform(points, utm_crs(points))
+  if (isTRUE(sf::st_is_longlat(points))) points <- sf::st_transform(points, utm_crs(points))
   crs <- sf::st_crs(points)
   v <- sf::st_drop_geometry(points)[[value]]
   if (is.null(v)) stop("No column '", value, "' in `points`.", call. = FALSE)

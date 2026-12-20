@@ -78,7 +78,7 @@ rain gauges and rainfall, wells and water depth. Without \code{areas}, the
 choropleth uses a hexagon grid laid over the study area.
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 fig_points_four_ways(v, "plants", breaks = c(100, 150, 200, 300),
                      value_title = "Plants named", noun = c("village", "villages"))
 }

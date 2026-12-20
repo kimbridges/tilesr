@@ -20,7 +20,6 @@ an edge; this is the simplest honest one, since it reaches only a set
 distance beyond the outermost points.
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v <- sf::st_transform(v, utm_crs(v))
+v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 study_hull(v, 2500)
 }

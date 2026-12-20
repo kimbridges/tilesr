@@ -22,13 +22,13 @@
 #' @param title,subtitle Labels.
 #' @return A ggplot object; the surface is in `attr(, "surface")`.
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+#' v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 #' fig_isopleth(v, "plants", value_title = "Plants named")
 #' @export
 fig_isopleth <- function(points, value, breaks = c(100, 150, 200, 300), palette = c("#f7fcb9", "#c2e699", "#78c679", "#31a354", "#006837"),
                          limits = NULL, contour_every = 50, dem = NULL, exaggeration = 3, buffer = 2500, cell = 200, power = 2,
                          value_title = value, title = NULL, subtitle = NULL) {
-  if (sf::st_is_longlat(points)) points <- sf::st_transform(points, utm_crs(points))
+  if (isTRUE(sf::st_is_longlat(points))) points <- sf::st_transform(points, utm_crs(points))
   crs <- sf::st_crs(points)
   hull <- study_hull(points, buffer)
   view <- sf::st_bbox(sf::st_buffer(hull, buffer))

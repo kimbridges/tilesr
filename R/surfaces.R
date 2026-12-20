@@ -74,8 +74,7 @@ hillshade <- function(dem, azimuths = c(225, 270, 315, 360), weights = c(0.15, 0
 #' @param buffer Used only when `mask` is `NULL`.
 #' @return A `terra::SpatRaster` named after `value`.
 #' @examples
-#' v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-#' v <- sf::st_transform(v, utm_crs(v))
+#' v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 #' s <- interpolate_surface(v, "plants", cell = 250, buffer = 2500)
 #' terra::plot(s)
 #' @export

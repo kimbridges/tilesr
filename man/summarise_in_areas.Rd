@@ -58,8 +58,7 @@ Each point goes to the area that contains it; points in no area are
 dropped, and areas with no points get \code{n = 0}.
 }
 \examples{
-v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
-v <- sf::st_transform(v, utm_crs(v))
+v <- sf::st_as_sf(villages, coords = c("x", "y"), crs = local_crs())
 grid <- sf::st_sf(geometry = sf::st_make_grid(study_hull(v, 2500), cellsize = 4000))
 summarise_in_areas(v, grid, "plants")
 summarise_in_areas(v, grid, denominator = "area_km2")
